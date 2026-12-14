@@ -2,7 +2,7 @@ import groovy.json.JsonSlurper;
 
 def call(String JSON_URL,String ITEM_NAME){
   def API_RESPONSE = sh script:"curl -sL ${JSON_URL}", returnStdout: true;
-  def SLURPER = new JsonSlurper.ParseText(API_RESPONSE)
+  def SLURPER = new JsonSlurper().parseText(API_RESPONSE)
   SLURPER.findAll{ it ==~ /.*${ITEM_NAME}.*/ }.toString();
 }
 /* item json format example
