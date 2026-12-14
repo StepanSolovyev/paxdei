@@ -1,5 +1,5 @@
-def call(String JSON_URL,String ITEM_NAME){
-  // item json format like
+
+  // item json format example
   /* {
         "id":"01a266a8-54ac-77f1-825a-f5296a433507",
         "avatar_hash":"e56e8eb20e16bded",
@@ -13,4 +13,7 @@ def call(String JSON_URL,String ITEM_NAME){
         "zone":"dolavon",
         "last_seen":1797282923}
   */
+def call(String JSON_URL,String ITEM_NAME){
+  def API_RESPONSE = sh script:"curl -sL ${JSON_URL}", returnStdout: true;
+  SLURPER.findAll{ it ==~ /.*tyr.*/ }.toString();
 }
