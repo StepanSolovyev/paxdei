@@ -5,7 +5,7 @@ def call(String JSON_URL,String ITEM_NAME){
   def SLURPER = new JsonSlurper().parseText(API_RESPONSE)
   
   
-  return SLURPER.findAll{ it ==~ /.*${ITEM_NAME}.*/ }.collect { it.subMap(['creation_date', 'last_seen','quantity','price']);
+  return SLURPER.findAll{ it ==~ /.*${ITEM_NAME}.*/ }.collect { it.subMap(['creation_date', 'last_seen','quantity','price'])};
 }
 /* item json format example
  {
