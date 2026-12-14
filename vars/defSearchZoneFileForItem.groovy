@@ -1,3 +1,16 @@
 def call(String JSON_URL,String ITEM_NAME){
-  
+  // item json format like
+  /* {
+        "id":"01a266a8-54ac-77f1-825a-f5296a433507",
+        "avatar_hash":"e56e8eb20e16bded",
+        "stall_hash":"cb4c914844db7f0a",
+        "item_id":"item_material_ingot_gold",
+        "creation_date":1797018637,
+        "quantity":30,
+        "price":1300,
+        "world":"tyr",
+        "domain":"kerys",
+        "zone":"dolavon",
+        "last_seen":1797282923}
+  */
 }
