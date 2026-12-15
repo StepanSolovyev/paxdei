@@ -5,10 +5,12 @@ def call(){
 
         def PROJECT_DESCRIPTION = "<br>\n";
         
+        PROJECT_DESCRIPTION +=  params.ITEM_TO_SEARCH+"\n";
+        
         ALL_TYR_ZONES_URLS.each(){CURRENT_ZONE_URL ->
             echo CURRENT_ZONE_URL
             
-            PROJECT_DESCRIPTION +=  params.ITEM_TO_SEARCH+"\n";
+            PROJECT_DESCRIPTION +=  CURRENT_ZONE_URL+"\n";    
             // search for item at each zone then log to console output
             defSearchZoneFileForItem(CURRENT_ZONE_URL,params.ITEM_TO_SEARCH).each(){ITEM ->
                 def DATA_FOUND = "${ITEM.price} ${ITEM.quantity}" // defConverToDayTimeFormat((long)ITEM.last_seen)
