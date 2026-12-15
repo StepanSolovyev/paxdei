@@ -10,7 +10,7 @@ def call(){
             // search for item at each zone then log to console output
             defSearchZoneFileForItem(CURRENT_ZONE_URL,params.ITEM_TO_SEARCH).each(){ITEM ->
                 PROJECT_DESCRIPTION += ITEM+"\n";
-                def DATA_FOUND = ( "${ITEM.price} ${ITEM.quantity}") // defConverToDayTimeFormat((long)ITEM.last_seen)
+                def DATA_FOUND = "${ITEM.price} ${ITEM.quantity}" // defConverToDayTimeFormat((long)ITEM.last_seen)
                 echo DATA_FOUND;
                 PROJECT_DESCRIPTION += DATA_FOUND+"\n";
             };
