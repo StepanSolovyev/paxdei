@@ -1,17 +1,11 @@
 jenkinsfile example
 ```
-@Library("PAXDEI")_
-node{
-    // getting all TYR ZONES url list
-    def ALL_TYR_ZONES_URLS = defGetListOfAllTyrZoneFiles() // json array
-    
-        ALL_TYR_ZONES_URLS.each(){CURRENT_ZONE_URL ->
-            echo CURRENT_ZONE_URL
-            // search for item at each zone then log to console output
-            defSearchZoneFileForItem(CURRENT_ZONE_URL,params.ITEM_TO_SEARCH).each(){ITEM ->
-                echo (defConverToDayTimeFormat((long)ITEM.last_seen) + " " + ITEM.price + " " + ITEM.quantity + " " + params.ITEM_TO_SEARCH)
-            };
-        }
-    
-}
+library 'PAXDEI'
+jobSearchMarketForItem([
+    'item_material_ingot_gold',
+    'item_relic_sylvan_staves_heal_hot_stack_01_t4',
+    'item_relic_cleric_staves_heal_projectile_01_t4',
+    'item_relic_magus_head_cloth_cooldownreduction_t4',
+    'item_relic_cleric_staves_heal_target_direct_01_t4'
+])
 ```
