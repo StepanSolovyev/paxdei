@@ -3,7 +3,7 @@ def call(){
         // getting all TYR ZONES url list
         def ALL_TYR_ZONES_URLS = defGetListOfAllTyrZoneFiles() // json array
 
-        def PROJECT_DESCRIPTION = "<br>\n";
+        def PROJECT_DESCRIPTION = "";
         
         PROJECT_DESCRIPTION +=  params.ITEM_TO_SEARCH+"\n";
         
@@ -20,6 +20,6 @@ def call(){
         }
 
         // set build description with result
-        currentBuild.rawBuild.project.description = PROJECT_DESCRIPTION + "\n</br>";
+        currentBuild.rawBuild.project.description = PROJECT_DESCRIPTION;
     }
 }
