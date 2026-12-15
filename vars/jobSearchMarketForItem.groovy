@@ -18,6 +18,6 @@ def call(){
         }
 
         // set build description with result
-        currentBuild.rawBuild.project.description = PROJECT_DESCRIPTION + "\n/<br>";
+        currentBuild.rawBuild.project.description = PROJECT_DESCRIPTION + "\n</br>";
     }
 }
